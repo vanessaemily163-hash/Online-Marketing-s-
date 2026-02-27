@@ -1,0 +1,228 @@
+02.27 14:55
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Marketing Solutions | Amazon Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f3f4f6; font-family: 'Inter', sans-serif; }
+        .amazon-gradient { background: linear-gradient(135deg, #232f3e 0%, #37475a 100%); }
+        .card { background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .task-img { height: 200px; width: 100%; object-fit: contain; background: white; }
+    </style>
+</head>
+<body>
+
+<div id="regPage" class="hidden min-h-screen p-4">
+    <div class="max-w-md mx-auto card p-8 mt-10">
+        <h2 class="text-2xl font-bold text-center mb-6">Create Business Account</h2>
+        <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <input type="text" id="rFirst" placeholder="First Name" class="w-full p-3 border rounded">
+                <input type="text" id="rLast" placeholder="Last Name" class="w-full p-3 border rounded">
+            </div>
+            <input type="email" id="rEmail" placeholder="Email Address" class="w-full p-3 border rounded">
+            <input type="text" id="rPhone" placeholder="Mobile Number (with Country Code)" class="w-full p-3 border rounded">
+            <select id="rCountry" class="w-full p-3 border rounded">
+                <option value="Pakistan">Pakistan</option>
+                <option value="UAE">UAE</option>
+                <option value="USA">USA</option>
+            </select>
+            <input type="text" id="rUser" placeholder="Username" class="w-full p-3 border rounded">
+            <input type="password" id="rPass" placeholder="Password" class="w-full p-3 border rounded">
+            <input type="text" id="rRef" placeholder="Referral Code (Auto)" class="w-full p-3 border rounded bg-gray-50">
+            <button onclick="registerUser()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 rounded shadow-lg transition">Create Account</button>
+            <p class="text-center text-sm">Already have an account? <a href="#" onclick="showAuth('login')" class="text-blue-600">Sign In</a></p>
+        </div>
+    </div>
+</div>
+
+<div id="loginPage" class="min-h-screen p-4 amazon-gradient flex items-center">
+    <div class="max-w-md mx-auto w-full bg-white p-8 rounded-lg shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-gray-800">AMZ <span class="text-yellow-500">MARKET</span></h1>
+            <p class="text-gray-500 text-sm">Official Merchant Portal</p>
+        </div>
+        <input type="text" id="lUser" placeholder="Username" class="w-full p-4 border rounded-md mb-4 focus:ring-2 focus:ring-yellow-500 outline-none">
+        <input type="password" id="lPass" placeholder="Password" class="w-full p-4 border rounded-md mb-6 focus:ring-2 focus:ring-yellow-500 outline-none">
+        <button onclick="login()" class="w-full bg-gray-900 text-white font-bold py-4 rounded-md hover:bg-black transition mb-4">Sign In</button>
+        <button onclick="showAuth('reg')" class="w-full border-2 border-gray-200 py-3 rounded-md font-medium text-gray-600 hover:bg-gray-50">Register New Partner</button>
+    </div>
+</div>
+
+<div id="app" class="hidden pb-20">
+    <nav class="amazon-gradient text-white p-4 sticky top-0 z-50 flex justify-between items-center">
+        <span class="font-bold tracking-widest text-lg">AMZ PARTNER</span>
+        <div class="flex items-center gap-4">
+            <button id="adminBtn" onclick="openBanker()" class="hidden bg-red-600 px-3 py-1 rounded text-xs font-bold animate-pulse">BANKER PANEL</button>
+            <i class="fas fa-bell text-xl"></i>
+        </div>
+    </nav>
+
+    <div class="p-4">
+        <div class="card p-6 bg-white border-l-8 border-yellow-500">
+            <div class="flex justify-between items-center">
+                <div>
+                    <p class="text-gray-500 text-sm font-semibold uppercase">Total Assets</p>
+                    <h2 id="uBal" class="text-3xl font-bold text-gray-800">0.00 USDT</h2>
+                </div>
+                <div class="bg-yellow-100 p-4 rounded-full">
+                    <i class="fas fa-wallet text-yellow-600 text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-2 px-4 mb-6">
+        <div onclick="showTab('tasks')" class="text-center cursor-pointer"><div class="bg-white p-4 rounded-xl shadow-sm mb-1"><i class="fas fa-shopping-cart text-blue-600"></i></div><span class="text-[10px] font-bold">Tasks</span></div>
+        <div onclick="showTab('withdraw')" class="text-center cursor-pointer"><div class="bg-white p-4 rounded-xl shadow-sm mb-1"><i class="fas fa-university text-green-600"></i></div><span class="text-[10px] font-bold">Withdraw</span></div>
+        <div onclick="showTab('invite')" class="text-center cursor-pointer"><div class="bg-white p-4 rounded-xl shadow-sm mb-1"><i class="fas fa-user-plus text-orange-600"></i></div><span class="text-[10px] font-bold">Invite</span></div>
+        <div onclick="showTab('support')" class="text-center cursor-pointer"><div class="bg-white p-4 rounded-xl shadow-sm mb-1"><i class="fab fa-telegram text-sky-500"></i></div><span class="text-[10px] font-bold">Support</span></div>
+    </div>
+
+    <div id="tasksTab" class="p-4 tab-content">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-gray-700">Today's Missions</h3>
+            <span class="bg-gray-200 px-3 py-1 rounded-full text-xs font-bold"><span id="uTasks">0</span>/25 Done</span>
+        </div>
+        <div id="taskList" class="space-y-4"></div>
+    </div>
+
+    <div id="withdrawTab" class="hidden p-4 tab-content">
+        <div class="card p-6">
+            <h3 class="font-bold mb-4 border-b pb-2">Withdraw Assets</h3>
+            <label class="text-xs font-bold text-gray-500">Withdrawal Amount (USDT)</label>
+            <input type="number" id="wAmt" class="w-full p-3 border rounded mb-4" placeholder="0.00">
+            <label class="text-xs font-bold text-gray-500">Network Type</label>
+            <select class="w-full p-3 border rounded mb-4"><option>USDT (TRC20)</option></select>
+            <label class="text-xs font-bold text-gray-500">Recipient Address (Your TRX/USDT Wallet)</label>
+            <input type="text" id="wAddr" class="w-full p-3 border rounded mb-6" placeholder="Paste your address here...">
+            <button onclick="submitWithdraw()" class="w-full bg-gray-900 text-white py-4 rounded font-bold shadow-lg">Confirm Withdrawal</button>
+        </div>
+    </div>
+
+    <div id="inviteTab" class="hidden p-4 tab-content">
+        <div class="card p-8 text-center">
+            <i class="fas fa-gift text-5xl text-yellow-500 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Build Your Affiliate Team</h3>
+            <p class="text-gray-500 text-sm mb-6">Earn 10% commission on every task completed by your referrals.</p>
+            <div class="bg-gray-100 p-4 rounded-lg border-2 dashed border-gray-300 mb-4">
+                <p class="text-xs text-gray-400 mb-1">YOUR REFERRAL LINK</p>
+                <p id="refLink" class="text-blue-600 font-bold break-all text-xs">Generating...</p>
+            </div>
+            <button onclick="copyRef()" class="w-full bg-yellow-500 text-white py-3 rounded font-bold">Copy Invitation Link</button>
+        </div>
+    </div>
+</div>
+
+<div id="banker" class="hidden fixed inset-0 bg-gray-900 z-[100] overflow-y-auto p-6">
+    <div class="flex justify-between items-center mb-6 text-white">
+        <h2 class="text-2xl font-bold">System Master Admin</h2>
+        <button onclick="closeBanker()" class="bg-gray-700 p-2 rounded">Back</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-6 border-t-4 border-blue-500">
+            <h4 class="font-bold mb-4">Global Profit Settings</h4>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs">Standard Task Profit (USDT)</label>
+                    <input type="number" id="sysProfit" class="w-full p-2 border rounded">
+                </div>
+                <button onclick="saveGlobal()" class="bg-blue-600 text-white w-full py-2 rounded">Save Site Config</button>
+            </div>
+        </div>
+
+        <div class="card p-6 border-t-4 border-red-500">
+            <h4 class="font-bold mb-4">User Master Control (Search & Edit)</h4>
+            <input type="text" id="searchUser" placeholder="Enter Username to Edit" class="w-full p-2 border rounded mb-4">
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button onclick="loadUserData()" class="bg-gray-800 text-white py-2 rounded text-xs font-bold">Load Data</button>
+                <button onclick="updateUserBal()" class="bg-green-600 text-white py-2 rounded text-xs font-bold">Update Bal</button>
+            </div>
+            <div id="userStats" class="bg-gray-100 p-3 rounded text-xs font-mono space-y-1">Search a user to see tasks & info.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORE SYSTEM
+    let db = JSON.parse(localStorage.getItem('amz_pro_v1') || '{"users":{}, "settings":{"profit":5}}');
+    let current = "";
+
+    // Referral Link Auto-Fill
+    window.onload = () => {
+        const params = new URLSearchParams(window.location.search);
+        if(params.has('ref')) document.getElementById('rRef').value = params.get('ref');
+    };
+
+    function showAuth(type) {
+        document.getElementById('loginPage').style.display = type=='login'?'flex':'none';
+        document.getElementById('regPage').style.display = type=='reg'?'block':'none';
+    }
+
+    function registerUser() {
+        const f = document.getElementById('rFirst').value, l = document.getElementById('rLast').value,
+              u = document.getElementById('rUser').value, p = document.getElementById('rPass').value,
+              e = document.getElementById('rEmail').value, ph = document.getElementById('rPhone').value;
+        
+        if(!u || !p || !e) return alert("Essential fields missing!");
+        if(db.users[u]) return alert("Username already active!");
+
+        db.users[u] = { 
+            first: f, last: l, email: e, phone: ph, pass: p,
+            bal: 0, tasks: 0, 
+            taskPrice: db.settings.profit, // Specific task price for this user
+            history: [] 
+        };
+        save();
+        alert("Registration Success! Please Login.");
+        showAuth('login');
+    }
+
+    function login() {
+        const u = document.getElementById('lUser').value, p = document.getElementById('lPass').value;
+        if(u === 'admin' && p === '1234') { current='admin'; goApp(); return; }
+        if(db.users[u] && db.users[u].pass == p) { current=u; goApp(); return; }
+        alert("Authentication Failed!");
+    }
+
+    function goApp() {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        if(current == 'admin') document.getElementById('adminBtn').classList.remove('hidden');
+        updateUI();
+        renderTasks();
+    }
+
+    function updateUI() {
+        if(current == 'admin') {
+            document.getElementById('uBal').innerText = "GOD MODE";
+        } else {
+            const u = db.users[current];
+            document.getElementById('uBal').innerText = u.bal.toFixed(2) + " USDT";
+            document.getElementById('uTasks').innerText = u.tasks;
+            document.getElementById('refLink').innerText = window.location.origin + window.location.pathname + "?ref=" + current;
+        }
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(tab + 'Tab').classList.remove('hidden');
+    }
+
+    function renderTasks() {
+        const list = document.getElementById('taskList');
+        list.innerHTML = "";
+        const u = db.users[current] || {taskPrice: 5};
+        for(let i=1; i<=25; i++) {
+            list.innerHTML += `
+                <div class="card overflow-hidden">
+                    <img src="https://picsum.photos/seed/amz${i}/400/300" class="task-img">
+                    <div class="p-4 flex justify-between items-center">
+                        <div><p class="text-xs text-gray-400">Task #${i}</p><p class="font-bold text-green-600">+${u.taskPrice} USDT</p></div>
+                        <button onclick="grabTask(${i})" class="bg-gray-800 text-white px-
+
